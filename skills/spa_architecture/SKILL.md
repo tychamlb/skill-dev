@@ -10,6 +10,7 @@ Trước khi bắt đầu thiết kế/code bất kỳ chức năng hay view SPA
 - [ ] **Thanh tìm kiếm & Thanh bên**: Áp dụng `FE/search_bar_skill` và `FE/sidebar_controls_skill`.
 - [ ] **Đa ngôn ngữ Zero Hardcoded**: Áp dụng `bilingual_i18n` (Bổ sung đủ 6 ngôn ngữ `vi`, `en`, `zh`, `ja`, `ko`, `hmn`).
 - [ ] **Bảo mật dữ liệu nhạy cảm**: Áp dụng `BE/vault_encryption_skill` (Mã hóa AES-256-GCM trước khi lưu).
+- [ ] **Chuẩn SEO Google Đa Dự Án**: Áp dụng `.agents/skills/BE/google_seo_multiproject_skill` (URL Slug `--` thân thiện từ khóa, SSR Meta/OpenGraph/JSON-LD, động `/robots.txt` & `/sitemap.xml` Video/Image).
 
 ## 1. Phân cấp Thư Mục & Cấu Trúc Module Đa Tầng (Multi-Tier Feature Hierarchy)
 - **Nguyên lý Phân tách Ranh giới Đặc quyền (Admin vs User Separation of Concerns):**

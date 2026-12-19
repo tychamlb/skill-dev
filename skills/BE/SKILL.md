@@ -43,3 +43,12 @@ Tài liệu danh mục chuẩn kỹ thuật kiến trúc máy chủ, bảo mật
 ## 5. Xử lý Upload & Truyền tải Dữ liệu (Media & Streaming Pipeline)
 - Sử dụng stream buffer, hạn chế ghi file rác xuống ổ đĩa cục bộ.
 - Convert và tối ưu hình ảnh sang WebP trước khi đồng bộ lên các bộ nhớ đám mây (Hugging Face Datasets / Google Drive).
+
+---
+
+## 6. Chuẩn SEO Google Cho SPA Đa Dự Án (Hybrid SSR SEO, Video/Image Sitemap & Rich Snippets)
+- Kết hợp SSR HTML Injection (`<title>`, `<meta>`, `canonical`, `hreflang`, OpenGraph, Twitter Card, `<noscript>` ngữ nghĩa) theo đúng Domain dự án đang truy cập (`< 1ms` qua RAM Cache).
+- Định tuyến URL Slug từ khóa tương thích ngược 100% (`/movie/ten-phim--mov_id`, `/watch/ten-phim-tap-1--mov_id`).
+- Cung cấp `/robots.txt` và `/sitemap.xml` động tích hợp chuẩn **Google Image Sitemap (`xmlns:image`)** & **Google Video Sitemap (`xmlns:video`)** cùng dữ liệu có cấu trúc Schema.org JSON-LD (`WebSite` + `SearchAction`, `TVSeries`/`Movie`, `VideoObject`, `BreadcrumbList`).
+- Hỗ trợ xác minh nhanh Google Search Console qua biến `GOOGLE_SITE_VERIFICATION` trong `.env` Vault không cần sửa code.
+- **Chi tiết kỹ thuật & hướng dẫn vận hành**: [.agents/skills/BE/google_seo_multiproject_skill/SKILL.md](file:///d:/ICDingHoc/Project-2026/FlixGate/.agents/skills/BE/google_seo_multiproject_skill/SKILL.md)

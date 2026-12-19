@@ -54,6 +54,7 @@
     12. **Bảng Quản Lý Dịch Vụ & Lưới Dữ Liệu**: Áp dụng `FE/service_table_manager_skill` (Lọc Portal 4 hướng, Sắp xếp chu kỳ, Inline Quick-Edit tại chỗ).
     13. **Bộ Lọc Thời Gian Phân Đoạn**: Áp dụng `FE/time_filter_segmented_skill` (Phân đoạn Tất cả - Năm - Tháng - Ngày, Dynamic Range Picker).
     14. **Polling Chạy Nền & Khử Giật Nháy Màn Hình**: Áp dụng FE/background_polling_silent_sync_skill (Chu kỳ setInterval(..., 15000), silent background update isSilent=true, spinner chỉ hiện khi dữ liệu ban đầu rỗng, cô lập mute lỗi ngầm).
+    15. **Chuẩn SEO Google Đa Dự Án & Sitemap Video/Image**: Áp dụng `BE/google_seo_multiproject_skill` (SSR Meta/OpenGraph/Twitter Card + Schema.org JSON-LD `TVSeries`/`VideoObject`/`SearchAction`, URL Slug `--` tương thích ngược, `/robots.txt` & `/sitemap.xml` động theo Domain dự án, xác minh nóng `GOOGLE_SITE_VERIFICATION` qua `.env` Vault).
   - **Quy tắc Chống Thoái Lui (No Regression Rule):** Tuyệt đối không tự ý code sơ sài hoặc làm ra giải pháp kém hơn chuẩn đã được đóng gói trong các file SKILL.
 
 ## 5. QUY TẮC DỌN DẸP & ĐÓNG GÓI
