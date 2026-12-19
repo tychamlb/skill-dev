@@ -1,3 +1,9 @@
+---
+name: multi_cloud_vault_skill
+description: >-
+  Quy chuẩn quản lý cụm đám mây đa tầng gồm MongoDB Keep-Alive 4 phút, Quota & Rollover Readonly, và sao lưu khôi phục thảm họa 15 ngày trên Google Drive.
+---
+
 # Skill Kỹ Thuật: Quản Lý Cụm Đám Mây Đa Tầng (Multi-Cloud Vault Management)
 
 Tài liệu quy chuẩn kỹ thuật cho hệ thống điều phối 3 trụ cột tài nguyên đám mây: **MongoDB Clusters**, **Hugging Face S3/Buckets Storage**, và **Google Drive Multi-Accounts**.

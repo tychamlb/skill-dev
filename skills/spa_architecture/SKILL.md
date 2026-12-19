@@ -1,3 +1,9 @@
+---
+name: spa_architecture
+description: >-
+  Quy chuẩn kiến trúc SPA phân tách thư mục đa tầng theo chức năng, phân quyền nghiêm ngặt Admin/User và hỗ trợ định tuyến URL sạch Deep-Linking 2 chiều.
+---
+
 # QUY CHUẨN KIẾN TRÚC SPA (SPA ARCHITECTURE)
 
 > **CHỈ THỊ CỐT LÕI**: Mọi tính năng hay màn hình SPA mới **BẮT BUỘC IMPORT VÀ ÁP DỤNG TRỌN VẸN CÁC SKILL TƯƠNG ỨNG** từ thư mục `.agents/skills/`. Tuyệt đối không tự ý code sơ sài, chắp vá làm chất lượng kém hơn chuẩn kỹ thuật đã có trong skill.

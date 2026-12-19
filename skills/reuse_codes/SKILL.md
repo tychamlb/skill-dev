@@ -1,3 +1,9 @@
+---
+name: reuse_codes
+description: >-
+  Nguyên tắc tra cứu và tái sử dụng tối đa các hàm bổ trợ, modal, thông báo và thành phần giao diện sẵn có để giữ tính đồng bộ toàn hệ thống.
+---
+
 # QUY TẮC TÁI SỬ DỤNG MÃ NGUỒN (REUSE CODES)
 
 ## 1. Nguyên tắc cốt lõi

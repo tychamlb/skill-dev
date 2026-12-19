@@ -1,3 +1,9 @@
+---
+name: bilingual_i18n
+description: >-
+  Quy chuẩn đa ngôn ngữ bắt buộc hỗ trợ 6 thứ tiếng (vi, en, zh, ja, ko, hmn) qua hàm dịch độc lập, fallback tiếng Anh chuẩn và cấm trộn song ngữ trên cùng một nhãn.
+---
+
 # QUY CHUẨN ĐA NGÔN NGỮ THÔNG MINH (MULTI-LANGUAGE I18N WORKFLOW)
 
 ## 1. NGUYÊN TẮC BẮT BUỘC (ZERO TECH DEBT)

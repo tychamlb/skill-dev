@@ -1,3 +1,9 @@
+---
+name: feature_plans
+description: >-
+  Quy trình lập kế hoạch phát triển 2 cấp độ gồm lộ trình tổng quát PROJECT_PLAN.md và file đặc tả chi tiết trong thư mục plans/ trước khi viết mã.
+---
+
 # QUY TRÌNH QUẢN LÝ KẾ HOẠCH THEO CHỨC NĂNG (FEATURE PLANS WORKFLOW)
 
 ## 1. NGUYÊN TẮC KÍCH HOẠT & QUY TẮC ĐÁNH SỐ THỨ TỰ (PLAN NUMBERING & CASCADE SHIFT)

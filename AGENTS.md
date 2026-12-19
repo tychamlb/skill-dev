@@ -8,7 +8,7 @@
 - **Phân tích & Làm rõ Yêu cầu:** Ngay khi nhận được prompt, bắt buộc phải:
   1. Xác định rõ mục tiêu và yêu cầu cốt lõi của người dùng.
   2. Làm rõ chức năng/vấn đề cụ thể cần giải quyết.
-  3. **BẮT BUỘC RÀ SOÁT QUY TẮC & SKILL LIÊN QUAN TRƯỚC KHI CODE:** Chủ động tra cứu danh sách skill trong `.agents/skills/` tương ứng với tác vụ (ví dụ: SPA frontend tra `spa_architecture`, `FE/`; Backend tra `BE/`; Kế hoạch tra `feature_plans`). **Tuyệt đối không bỏ qua quy tắc và không tự ý code theo thói quen/cảm tính**.
+  3. **BẮT BUỘC RÀ SOÁT QUY TẮC & SKILL LIÊN QUAN TRƯỚC KHI CODE:** Chủ động tra cứu danh sách skill trong `.agents/skills/` tương ứng với tác vụ (ví dụ: SPA frontend tra `spa_architecture`, `FE/`; Backend tra `BE/`; Kế hoạch tra `feature_plans`; Thiết kế DB / đồng bộ / bất kỳ vòng lặp ghi dữ liệu nào tra `quota_safe_design`). **Tuyệt đối không bỏ qua quy tắc và không tự ý code theo thói quen/cảm tính**.
   4. **CHỐNG THIÊN KIẾN DỒN CODE VÀO 1 FILE (ANTI-MONOLITH BIAS) & PHÂN CẤP THƯ MỤC CHỨC NĂNG ĐA TẦNG (MULTI-TIER FEATURE FOLDERS):**
      - **Nguyên lý Phân tách Ranh giới Đặc quyền (Admin vs User Separation of Concerns):**
        - **Đặc quyền Admin (Admin Scope)**: Thư mục `components/admin/` (FE) và `routes/admin/` (BE) **CHỈ DÀNH RIÊNG CHO ADMIN**. User thường tuyệt đối KHÔNG ĐƯỢC phép truy cập, import, dùng chung tài nguyên hay gọi bất kỳ API nào bên trong thư mục này. **TUYỆT ĐỐI CẤM DÙNG API ADMIN CHO USER** dưới mọi hình thức. Bất kỳ chức năng nào chỉ Admin mới có quyền thao tác (quản trị toàn bộ danh sách users, can thiệp phiên người khác, quản lý tài nguyên cụm đám mây, phân quyền RBAC...) **bắt buộc phải nằm cô lập hoàn toàn trong thư mục `admin/`** kèm middleware `requireAdmin` và xác thực role trên FE.
@@ -41,7 +41,7 @@
 - **BẮT BUỘC IMPORT & ÁP DỤNG DANH MỤC SKILL (MANDATORY SKILL IMPORT & INTEGRATION):**
   - Trước khi viết mã cho bất kỳ chức năng hay view mới nào, **BẮT BUỘC phải import/liệt kê danh mục các SKILL liên quan** từ `.agents/skills/` và tuân thủ 100% chuẩn kỹ thuật tốt nhất đã có trong skill:
     1. **Định tuyến URL 2 chiều & Deep Linking**: Bắt buộc hỗ trợ truy cập trực tiếp qua đường dẫn sạch (`/admin/users`, `/admin/cloud-vault`, `/admin/assets`...) theo mục 2 của `spa_architecture`.
-    2. **Modal / Popover**: Bắt buộc áp dụng `FE/popover_modal_skill` (Native HTML5 Popover API trên Top Layer `popover="auto"`, nút đóng `✕` đối xứng xoay 90° đỏ, khử hoàn toàn thanh cuộn dọc thừa).
+    2. **Modal / Popover & Hộp Thoại Xác Nhận**: Bắt buộc áp dụng `FE/popover_modal_skill` (Native HTML5 Popover API trên Top Layer `popover="auto"`, nút đóng `✕` đối xứng xoay 90° đỏ, khử hoàn toàn thanh cuộn dọc thừa, phân cấp modal theo domain thư mục chức năng, lazy-mount idempotent) và `FE/universal_confirm_modal_skill` (chỉ dùng đúng 1 modal xác nhận duy nhất cho toàn hệ thống truyền động qua `showConfirm({ ... })`).
     3. **Thanh cuộn**: Bắt buộc áp dụng `FE/scrollbar_ultrathin_skill` (Thanh cuộn siêu mảnh 5px cho bảng và danh sách).
     4. **Thanh tìm kiếm & Điều hướng**: Áp dụng `FE/search_bar_skill` và `FE/sidebar_controls_skill`.
     5. **Bảo mật & Mã hóa**: Áp dụng `BE/vault_encryption_skill` (AES-256-GCM qua PBKDF2).
@@ -54,6 +54,10 @@
     12. **Bảng Quản Lý Dịch Vụ & Lưới Dữ Liệu**: Áp dụng `FE/service_table_manager_skill` (Lọc Portal 4 hướng, Sắp xếp chu kỳ, Inline Quick-Edit tại chỗ).
     13. **Bộ Lọc Thời Gian Phân Đoạn**: Áp dụng `FE/time_filter_segmented_skill` (Phân đoạn Tất cả - Năm - Tháng - Ngày, Dynamic Range Picker).
     14. **Polling Chạy Nền & Khử Giật Nháy Màn Hình**: Áp dụng FE/background_polling_silent_sync_skill (Chu kỳ setInterval(..., 15000), silent background update isSilent=true, spinner chỉ hiện khi dữ liệu ban đầu rỗng, cô lập mute lỗi ngầm).
+    15. **Đồng Bộ Dấu Vân Tay Dữ Liệu & ETag Siêu Nhẹ**: Áp dụng `BE/fingerprint_etag_sync_skill` (So khớp client version/ETag, phản hồi 304/changed:false trong <1ms, 0 lần quét DB nếu dữ liệu không đổi, FE giữ nguyên DOM).
+    16. **Huy Hiệu Co Giãn Đàn Hồi Đa Tầng & Chống Vỡ Thẻ Card**: Áp dụng `FE/multi_tier_elastic_badges_skill` (Không bẻ rớt dòng lẻ loi, co rút gọn đa tầng theo thứ tự ưu tiên WireGuard -> WG, Quốc gia -> Cờ + ISO, Dân cư/DC, phân tách rành mạch dòng 1 đặc tính chính & dòng 2 thông tin nhà mạng hạ tầng).
+    17. **Đồng Bộ Cụm Phân Tán & An Toàn Luồng**: Áp dụng `BE/cluster_sync_and_thread_safety_skill` (Lọc bỏ 100% self broadcast `_get_self_ips()`, phân tách telemetry khỏi cluster broadcast và audit log, đạo hàm bí mật HMAC cụm từ DB URI dùng chung, peer cooldown 60s, định cấu hình `TasksMax=8192` và ép kiểu an toàn `dict(row)` cho `sqlite3.Row`).
+    18. **Thiết Kế An Toàn Quota**: Áp dụng `quota_safe_design` (Cấm ghi heartbeat/last_seen vào bảng replicate theo chu kỳ; cấm audit theo từng lỗi — lỗi lặp phải gom nhóm theo giờ; sync queue retry có giới hạn + backoff + dead-letter, cấm reset retry_count; thêm bảng vào `REPLICATED_TABLES` phải ước tính chi phí ghi × số máy LISTEN; mọi tích hợp có giới hạn phải có cảnh báo quota ở 50%/80%).
   - **Quy tắc Chống Thoái Lui (No Regression Rule):** Tuyệt đối không tự ý code sơ sài hoặc làm ra giải pháp kém hơn chuẩn đã được đóng gói trong các file SKILL.
 
 ## 5. QUY TẮC DỌN DẸP & ĐÓNG GÓI
@@ -86,4 +90,5 @@
 - Xem hướng dẫn chi tiết tại skill `feature_plans` (`.agents/skills/feature_plans/SKILL.md`).
 - **Nguyên tắc kích hoạt:** Áp dụng khi người dùng có yêu cầu lập plan, hoặc sử dụng lệnh `/plan`, hoặc bắt đầu một chức năng/Sprint mới.
 - **Quy trình 2 cấp độ:** Bắt buộc cập nhật kế hoạch ở lộ trình tổng quát (`PROJECT_PLAN.md`) trước, sau đó lập file kế hoạch chi tiết cho chức năng đó trong thư mục `plans/` (ví dụ: `plans/01_auth_rbac.md`, `plans/02_poster_hf_buckets.md`...) rồi mới bắt tay vào viết code.
+- **Thiết kế DB mới / chức năng có ghi dữ liệu:** Bắt buộc áp dụng skill `quota_safe_design` (`.agents/skills/quota_safe_design/SKILL.md`) và trả lời checklist §8 của skill trong file plan trước khi code.
 
