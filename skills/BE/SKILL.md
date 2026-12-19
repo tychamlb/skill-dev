@@ -1,3 +1,9 @@
+---
+name: be_architecture
+description: >-
+  Danh mục chuẩn kỹ thuật kiến trúc Backend, bảo mật mã hóa AES-256-GCM, vòng đời phiên/token, định vị GeoIP, đồng bộ cụm phân tán và quản trị cụm đám mây đa tầng.
+---
+
 # Skill Kỹ thuật Backend cho FlixGate (BE Architecture & Guidelines)
 
 Tài liệu danh mục chuẩn kỹ thuật kiến trúc máy chủ, bảo mật, xác thực và lưu trữ dữ liệu của FlixGate. Mỗi hạng mục kỹ thuật chuyên sâu được chia thành từng sub-skill độc lập trong thư mục `BE/`.

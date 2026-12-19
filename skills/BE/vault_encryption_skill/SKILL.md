@@ -1,3 +1,9 @@
+---
+name: vault_encryption_skill
+description: >-
+  Quy chuẩn mã hóa bí mật động AES-256-GCM kết hợp PBKDF2 không phụ thuộc thư viện ngoài cho hệ thống quản lý khóa và biến môi trường.
+---
+
 # Kỹ Năng Kỹ Thuật: Mã Hóa Bí Mật Động AES-256-GCM Vault (Dynamic Secret Vault Encryption)
 
 Tài liệu nguyên lý kỹ thuật, cấu hình tham số chuẩn quân đội (Military-Grade Cryptography), quy cách đóng gói và mã nguồn module độc lập (Zero-Dependency) sử dụng chuẩn **AES-256-GCM** kết hợp **PBKDF2** cho hệ thống FlixGate.

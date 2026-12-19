@@ -1,3 +1,9 @@
+---
+name: commit_workflow
+description: >-
+  Quy tắc tự động git commit lưu mốc khi chuyển sang tính năng mới, không tự ý commit khi đang sửa lỗi và tự động chạy lại dịch vụ sau mỗi yêu cầu.
+---
+
 # QUY TẮC COMMIT TỰ ĐỘNG VÀ QUẢN LÝ THỜI ĐIỂM COMMIT (COMMIT WORKFLOW)
 
 ## 1. Tự động Commit khi Chuyển Chức Năng Mới

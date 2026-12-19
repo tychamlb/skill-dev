@@ -1,3 +1,9 @@
+---
+name: undo_redo_workflow
+description: >-
+  Quy trình lưu mốc Git Reflog và xử lý tự động khi người dùng yêu cầu hoàn tác (/undo) hoặc làm lại (/redo).
+---
+
 # QUY TRÌNH UNDO & REDO TỰ ĐỘNG (UNDO REDO WORKFLOW)
 
 ## 1. Lưu mốc Git trước khi hoàn tác

@@ -1,3 +1,9 @@
+---
+name: source_protection
+description: >-
+  Nguyên tắc bảo vệ mã nguồn hiện hữu, chỉ chỉnh sửa chính xác trong phạm vi yêu cầu (mổ nội soi) và chống thoái lui chức năng liền kề.
+---
+
 # QUY TẮC BẢO VỆ MÃ NGUỒN (SOURCE PROTECTION)
 
 ## 1. Ranh giới phạm vi tác động
